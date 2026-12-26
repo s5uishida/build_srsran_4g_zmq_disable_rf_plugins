@@ -9,7 +9,7 @@ Please refer to the following for building srsRAN_4G UE / RAN with ZeroMQ.
 The specification of the VM that have been confirmed to work is as follows.
 | OS | CPU (Min) | Memory (Min) | HDD (Min) |
 | --- | --- | --- | --- |
-| Ubuntu 24.04 | 1 | 2GB | 10GB |
+| Ubuntu 26.04 | 1 | 2GB | 10GB |
 
 **2GB or more memory is required to build.**  
 **Note. Please see [here](https://docs.srsran.com/projects/4g/en/latest/dev_status.html) for the development status of srsRAN_4G.**
@@ -25,6 +25,7 @@ The specification of the VM that have been confirmed to work is as follows.
 ## Table of Contents
 
 - [Install the required libraries including ZeroMQ](#install_libs)
+- [Get the patch to build on Ubuntu 26.04](#get_patch)
 - [Clone srsRAN_4G](#clone_srsran)
 - [Build srsRAN_4G UE / RAN by disabling RF plugins](#build)
 - [Create configuration files of eNodeB](#create_enb_config)
@@ -56,6 +57,14 @@ To run the built binaries, only need to install the following packages.
 # apt install libfftw3-dev libmbedtls-dev libboost-program-options-dev libconfig++-dev libsctp-dev libzmq3-dev
 ```
 
+<a id="get_patch"></a>
+
+## Get the patch to build on Ubuntu 26.04
+
+```
+# wget https://raw.githubusercontent.com/s5uishida/install_vpp_upf_dpdk/refs/heads/main/patches/build_srsRAN_4G_ubuntu_26_04.patch
+```
+
 <a id="clone_srsran"></a>
 
 ## Clone srsRAN_4G
@@ -71,10 +80,15 @@ To run the built binaries, only need to install the following packages.
 Configure that **RF plugins** is disabled to directly link the ZeroMQ library into the virtual eNodeB and UE.
 ```
 # cd srsRAN_4G
+# patch -p1 < ~/build_srsRAN_4G_ubuntu_26_04.patch
 # mkdir build
 # cd build
 # cmake ../ -DENABLE_RF_PLUGINS=OFF
 # make -j`nproc`
+```
+**If not building on Ubuntu 26.04, do not apply the patch below.**
+```
+# patch -p1 < ~/build_srsRAN_4G_ubuntu_26_04.patch
 ```
 
 <a id="create_enb_config"></a>
@@ -302,6 +316,7 @@ I simply confirmed the operation of the following versions.
 
 | Version | Commit | Date | Issues |
 | --- | --- | --- | -- |
+| 26.10+ | `9d2aac7dcbc65f3bce8b9f1dd77a6fe631fd477a` | 2026.11.30 | -- |
 | 26.10+ | `6edaedb4eba5a8db79ce8e6986458f61be88fdc1` | 2026.11.06 | -- |
 | 25.10+ | `bef8680d5f9714f3e040e6f9cbc88d7888439b6d` | 2026.09.10 | -- |
 | 25.10 | `6bcbd9e5bf8686aa7085202cd847c5ddd64a9c16` | 2026.01.18 | -- |
@@ -331,6 +346,7 @@ I simply confirmed the operation of the following versions.
 
 ## Changelog (summary)
 
+- [2026.12.26] Added instructions for building on Ubuntu 26.04 and updated a list of confirmed versions.
 - [2026.11.07] Updated a list of confirmed versions.
 - [2026.09.20] Updated a list of confirmed versions.
 - [2026.01.26] Updated a list of confirmed versions.

@@ -62,7 +62,7 @@ To run the built binaries, only need to install the following packages.
 ## Get the patch to build on Ubuntu 26.04
 
 ```
-# wget https://raw.githubusercontent.com/s5uishida/install_vpp_upf_dpdk/refs/heads/main/patches/build_srsRAN_4G_ubuntu_26_04.patch
+# wget https://raw.githubusercontent.com/s5uishida/build_srsran_4g_zmq_disable_rf_plugins/refs/heads/main/patches/build_srsRAN_4G_ubuntu_26_04.patch
 ```
 
 <a id="clone_srsran"></a>

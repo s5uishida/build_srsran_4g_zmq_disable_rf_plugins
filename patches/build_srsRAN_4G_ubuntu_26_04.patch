@@ -1,0 +1,14 @@
+diff -ur srsRAN_4G.orig/CMakeLists.txt srsRAN_4G/CMakeLists.txt
+--- srsRAN_4G.orig/CMakeLists.txt	2026-12-26 21:15:16.136720491 +0900
++++ srsRAN_4G/CMakeLists.txt	2026-12-26 21:23:38.305795383 +0900
+@@ -533,8 +533,8 @@
+ 
+ # Add -Werror to C/C++ flags for newer compilers
+ if(ENABLE_WERROR AND NOT CMAKE_CXX_COMPILER_VERSION VERSION_LESS 5.0)
+-  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Werror")
+-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Werror")
++  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
++  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+ endif()
+ 
+ # GCC >= 11.2.0: Disable analysis on "maybe-uninitialized" variables because of the high false-positive rate
